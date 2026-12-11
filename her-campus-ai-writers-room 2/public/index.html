@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An AI-powered reporting and writing coach for student journalists.">
+  <title>Writer's Room | Her Campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#">
+      <span class="brand-mark">HC</span>
+      <span>HER CAMPUS <i>WRITER'S ROOM</i></span>
+    </a>
+    <nav class="top-nav"><a href="#trends-section">Find story ideas</a><a href="#writer-section">Review a draft</a></nav>
+    <span class="topbar-note">A space to report deeper and write stronger.</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">YOUR EDITORIAL SIDEKICK</p>
+      <h1>Every great story<br><em>starts with a question.</em></h1>
+      <p class="intro-copy">Bring your draft. Leave with a clearer sense of what to ask, where to dig and how to make your story stronger.</p>
+    </section>
+
+    <section id="writer-section" class="workspace">
+      <div class="editor-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / YOUR STORY</p><h2>Let's look at your draft.</h2></div>
+          <span class="draft-label">AI-POWERED EDITOR</span>
+        </div>
+
+        <label for="story-title">Working headline <span>(optional)</span></label>
+        <input id="story-title" type="text" maxlength="180" placeholder="What's your story about?">
+
+        <label for="story-type">What kind of story are you writing?</label>
+        <select id="story-type">
+          <option value="">Let the AI identify the story type</option>
+          <option value="News or campus news">News / campus news</option>
+          <option value="Culture, entertainment or pop culture">Culture / entertainment / pop culture</option>
+          <option value="Lifestyle or wellness">Lifestyle / wellness</option>
+          <option value="Personal essay or first-person feature">Personal essay / first-person feature</option>
+          <option value="Feature or profile">Feature / profile</option>
+          <option value="Investigative or accountability reporting">Investigative / accountability reporting</option>
+          <option value="Opinion or commentary">Opinion / commentary</option>
+        </select>
+
+        <div class="label-row">
+          <label for="draft-phase">Which draft are you working on?</label>
+          <span class="phase-hint" id="phase-hint">Big-picture reporting feedback</span>
+        </div>
+        <select id="draft-phase">
+          <option value="1">Phase 1 — Rough draft / reporting development</option>
+          <option value="2">Phase 2 — Second draft / structure and detail</option>
+          <option value="3">Phase 3 — Final draft / pre-submission review</option>
+        </select>
+
+        <label for="draft-text">Paste your draft</label>
+        <textarea id="draft-text" maxlength="30000" placeholder="Paste your article draft here...
+
+You don't need a perfect draft. This is a place to work through what's missing and figure out what to do next."></textarea>
+        <div class="editor-footer"><span id="word-count">0 words</span><button id="clear-button" class="text-button" type="button">Clear draft</button></div>
+
+        <button id="review-button" class="primary-button" type="button">
+          <span>Get AI editorial feedback</span><span aria-hidden="true">↗</span>
+        </button>
+        <p class="privacy-note">Your draft is sent to the AI provider to generate feedback. This demo does not save drafts or ask the API to store responses. Do not paste confidential source information or sensitive unpublished material.</p>
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="guidance-panel">
+        <p class="eyebrow">THE WRITER'S ROOM APPROACH</p>
+        <h3>Not a shortcut.<br><em>A starting point.</em></h3>
+        <p class="guidance-copy">Good editing doesn't just fix sentences. It helps journalists recognize what they still need to report.</p>
+        <div class="principle"><span class="principle-number">01</span><div><strong>Stay curious</strong><p>Ask what the story hasn't explored yet.</p></div></div>
+        <div class="principle"><span class="principle-number">02</span><div><strong>Seek perspective</strong><p>Consider whose experiences or expertise are missing.</p></div></div>
+        <div class="principle"><span class="principle-number">03</span><div><strong>Keep ownership</strong><p>You make the reporting decisions. The tool helps you think them through.</p></div></div>
+        <div class="phase-note"><span class="sparkle">✳</span><p><strong>Remember:</strong> AI feedback is a supplement to reporting, fact-checking and your editor's guidance — not a substitute for them.</p></div>
+      </aside>
+    </section>
+
+
+    <section id="trends-section" class="trends-section">
+      <div class="trends-intro">
+        <div><p class="eyebrow">02 / WHAT'S HAPPENING NOW</p><h2>Find your next <em>story.</em></h2>
+          <p class="trends-copy">Explore recent social media signals, entertainment buzz and emerging wellness conversations — then turn them into pitches worth reporting.</p></div>
+        <span class="draft-label">LIVE WEB RESEARCH</span>
+      </div>
+      <div class="trend-controls">
+        <div class="trend-control-field"><label for="trend-category">What are you interested in?</label>
+          <select id="trend-category"><option value="all">All categories</option><option value="wellness">Health & wellness</option><option value="entertainment">Entertainment & pop culture</option><option value="lifestyle">Lifestyle & campus life</option><option value="social-media">Social media formats & sounds</option></select></div>
+        <div class="trend-control-field focus-field"><label for="trend-focus">Optional focus <span>(audience, topic or beat)</span></label><input id="trend-focus" maxlength="240" placeholder="e.g., college students, women's wellness, romance books"></div>
+        <button id="trend-button" class="primary-button trend-button" type="button"><span>Find trends & pitches</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="privacy-note">Searches current public web sources, including trend trackers and entertainment reporting. It does not directly monitor private Instagram or TikTok feeds. Trend signals are leads, not proof of what all students are watching.</p>
+      <p id="trend-status" class="status-message" role="status" aria-live="polite"></p>
+      <div id="trend-results" class="trend-results" hidden>
+        <div class="trend-result-heading"><div><p class="eyebrow">YOUR TREND BRIEF</p><h3>Here's what to keep an eye on.</h3><p id="trend-window" class="feedback-summary"></p></div><span class="demo-tag">AI-ASSISTED RESEARCH</span></div>
+        <p id="trend-overview" class="trend-overview"></p>
+        <div class="result-block"><div class="block-heading"><h3>Signals worth watching</h3><span>Social · Wellness · Culture</span></div><div id="trend-cards" class="trend-card-grid"></div></div>
+        <div class="result-block"><div class="block-heading"><h3>Pitch these stories</h3><span>Ideas to take to your editor</span></div><div id="pitch-cards" class="pitch-grid"></div></div>
+        <div class="result-block"><div class="block-heading"><h3>Entertainment watchlist</h3><span>Books · Film · TV · Music</span></div><div id="watchlist" class="watchlist-grid"></div></div>
+        <div class="caveat-panel"><h3>What to keep in mind</h3><ul id="trend-caveats"></ul></div>
+      </div>
+    </section>
+
+    <section id="feedback-section" class="feedback-section" aria-live="polite" hidden>
+      <div class="feedback-header">
+        <div><p class="eyebrow">03 / YOUR EDITORIAL NOTES</p><h2>Here's where to dig deeper.</h2><p id="feedback-summary" class="feedback-summary"></p></div>
+        <span class="demo-tag">AI-GENERATED FEEDBACK</span>
+      </div>
+      <div id="feedback-strengths" class="strengths-panel"></div>
+      <div id="feedback-grid" class="feedback-grid"></div>
+      <div class="checklist-grid">
+        <div class="checklist-panel"><p class="eyebrow">BEFORE YOU SUBMIT</p><h3>Verification checklist</h3><ul id="verification-list"></ul></div>
+        <div class="checklist-panel priority-panel"><p class="eyebrow">START HERE</p><h3>Your priority actions</h3><ol id="priority-list"></ol></div>
+      </div>
+      <div class="next-step">
+        <div><p class="eyebrow">A NOTE FROM YOUR AI EDITOR</p><p id="editor-note"></p></div>
+        <button id="back-button" class="secondary-button" type="button">Back to my draft</button>
+      </div>
+    </section>
+
+    <footer><span>HER CAMPUS · WRITER'S ROOM</span><span>A student journalist's thinking partner.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
